@@ -1,0 +1,23 @@
+@page "/veterinarios"
+@inject IClinicaDataService Datos
+
+<PageTitle>PawTrack · Veterinarios</PageTitle>
+
+<header class="page-header">
+    <p class="eyebrow">Equipo clínico</p>
+    <h1>Veterinarios</h1>
+</header>
+
+<section class="panel">
+    <div class="vet-grid">
+        @foreach (var v in Datos.ObtenerVeterinarios())
+        {
+            <article class="vet-card">
+                <p class="vet-initials">@v.Nombre[0]@v.Apellido[0]</p>
+                <h3>@v.NombreCompleto</h3>
+                <p class="vet-role">@v.Especialidad</p>
+                <p class="mono vet-phone">@v.Telefono</p>
+            </article>
+        }
+    </div>
+</section>

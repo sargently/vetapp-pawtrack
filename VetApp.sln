@@ -1,0 +1,34 @@
+
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.9.34728.123
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VetApp", "VetApp\VetApp.csproj", "{E1CF4C4F-1C2C-4472-85DD-2A7A1A5E2100}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VetApp.Api", "VetApp.Api\VetApp.Api.csproj", "{84031DAC-7E31-47D3-8A35-BE97BF37F4B6}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "VetApp.Shared", "VetApp.Shared\VetApp.Shared.csproj", "{E6A479C9-D0A3-41F1-9673-54417BA640D9}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{E1CF4C4F-1C2C-4472-85DD-2A7A1A5E2100}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E1CF4C4F-1C2C-4472-85DD-2A7A1A5E2100}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E1CF4C4F-1C2C-4472-85DD-2A7A1A5E2100}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E1CF4C4F-1C2C-4472-85DD-2A7A1A5E2100}.Release|Any CPU.Build.0 = Release|Any CPU
+		{84031DAC-7E31-47D3-8A35-BE97BF37F4B6}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{84031DAC-7E31-47D3-8A35-BE97BF37F4B6}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{84031DAC-7E31-47D3-8A35-BE97BF37F4B6}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{84031DAC-7E31-47D3-8A35-BE97BF37F4B6}.Release|Any CPU.Build.0 = Release|Any CPU
+		{E6A479C9-D0A3-41F1-9673-54417BA640D9}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{E6A479C9-D0A3-41F1-9673-54417BA640D9}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{E6A479C9-D0A3-41F1-9673-54417BA640D9}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{E6A479C9-D0A3-41F1-9673-54417BA640D9}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+EndGlobal

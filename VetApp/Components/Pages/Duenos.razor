@@ -1,0 +1,69 @@
+@page "/duenos"
+@inject IClinicaDataService Datos
+
+<PageTitle>PawTrack · Dueños</PageTitle>
+
+<header class="page-header">
+    <p class="eyebrow">Clientes de la clínica</p>
+    <h1>Dueños</h1>
+</header>
+
+<section class="panel">
+    <h2 class="panel-title">Registrar dueño</h2>
+    <EditForm Model="_nuevoDueno" OnValidSubmit="Guardar" class="form-grid">
+        <div class="field">
+            <label>Nombre</label>
+            <input type="text" @bind="_nuevoDueno.Nombre" />
+        </div>
+        <div class="field">
+            <label>Apellido</label>
+            <input type="text" @bind="_nuevoDueno.Apellido" />
+        </div>
+        <div class="field">
+            <label>Teléfono</label>
+            <input type="text" @bind="_nuevoDueno.Telefono" />
+        </div>
+        <div class="field">
+            <label>Dirección</label>
+            <input type="text" @bind="_nuevoDueno.Direccion" />
+        </div>
+        <button type="submit" class="btn-primary">Guardar</button>
+    </EditForm>
+</section>
+
+<section class="panel">
+    <h2 class="panel-title">Todos los dueños</h2>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Teléfono</th>
+                <th>Dirección</th>
+                <th>Mascotas</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var d in Datos.ObtenerDuenos())
+            {
+                var cantidadMascotas = Datos.ObtenerMascotas().Count(m => m.DuenoId == d.Id);
+                <tr>
+                    <td>@d.NombreCompleto</td>
+                    <td class="mono">@d.Telefono</td>
+                    <td>@(string.IsNullOrEmpty(d.Direccion) ? "—" : d.Direccion)</td>
+                    <td>@cantidadMascotas</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>
+
+@code {
+    private Dueno _nuevoDueno = new();
+
+    private void Guardar()
+    {
+        if (string.IsNullOrWhiteSpace(_nuevoDueno.Nombre)) return;
+        Datos.AgregarDueno(_nuevoDueno);
+        _nuevoDueno = new();
+    }
+}

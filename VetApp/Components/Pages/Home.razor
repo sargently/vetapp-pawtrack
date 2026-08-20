@@ -1,0 +1,56 @@
+@page "/"
+@inject IClinicaDataService Datos
+
+<PageTitle>PawTrack · Inicio</PageTitle>
+
+<header class="page-header">
+    <p class="eyebrow">@DateTime.Today.ToString("dddd, d 'de' MMMM", new System.Globalization.CultureInfo("es-DO"))</p>
+    <h1>Agenda de hoy</h1>
+</header>
+
+<section class="timeline-card">
+    @{
+        var citasHoy = Datos.ObtenerCitasDeHoy();
+    }
+    @if (citasHoy.Count == 0)
+    {
+        <p class="empty-state">No hay citas programadas para hoy. Agrega una desde <a href="/citas">Citas</a>.</p>
+    }
+    else
+    {
+        <ol class="timeline">
+            @foreach (var cita in citasHoy)
+            {
+                var mascota = Datos.ObtenerMascotaPorId(cita.MascotaId);
+                var vet = Datos.ObtenerVeterinarioPorId(cita.VeterinarioId);
+                <li class="timeline-item timeline-item--@cita.Estado.ToString().ToLower()">
+                    <span class="timeline-time">@cita.FechaHora.ToString("hh:mm tt")</span>
+                    <span class="timeline-dot"></span>
+                    <div class="timeline-body">
+                        <p class="timeline-title">@mascota?.Nombre · @cita.Motivo</p>
+                        <p class="timeline-meta">Dr(a). @vet?.NombreCompleto — <span class="status-pill">@cita.Estado</span></p>
+                    </div>
+                </li>
+            }
+        </ol>
+    }
+</section>
+
+<section class="stats-row">
+    <div class="stat-card">
+        <p class="stat-value">@Datos.ObtenerMascotas().Count</p>
+        <p class="stat-label">Mascotas registradas</p>
+    </div>
+    <div class="stat-card">
+        <p class="stat-value">@Datos.ObtenerDuenos().Count</p>
+        <p class="stat-label">Dueños</p>
+    </div>
+    <div class="stat-card">
+        <p class="stat-value">@Datos.ObtenerVeterinarios().Count</p>
+        <p class="stat-label">Veterinarios</p>
+    </div>
+    <div class="stat-card">
+        <p class="stat-value">@Datos.ObtenerCitas().Count</p>
+        <p class="stat-label">Citas totales</p>
+    </div>
+</section>

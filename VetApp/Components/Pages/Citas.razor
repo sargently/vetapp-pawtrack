@@ -1,0 +1,85 @@
+@page "/citas"
+@inject IClinicaDataService Datos
+
+<PageTitle>PawTrack · Citas</PageTitle>
+
+<header class="page-header">
+    <p class="eyebrow">Consultas programadas</p>
+    <h1>Citas</h1>
+</header>
+
+<section class="panel">
+    <h2 class="panel-title">Nueva cita</h2>
+    <EditForm Model="_nuevaCita" OnValidSubmit="Guardar" class="form-grid">
+        <div class="field">
+            <label>Mascota</label>
+            <select @bind="_nuevaCita.MascotaId">
+                @foreach (var m in Datos.ObtenerMascotas())
+                {
+                    <option value="@m.Id">@m.Nombre</option>
+                }
+            </select>
+        </div>
+        <div class="field">
+            <label>Veterinario</label>
+            <select @bind="_nuevaCita.VeterinarioId">
+                @foreach (var v in Datos.ObtenerVeterinarios())
+                {
+                    <option value="@v.Id">@v.NombreCompleto</option>
+                }
+            </select>
+        </div>
+        <div class="field">
+            <label>Fecha y hora</label>
+            <input type="datetime-local" @bind="_fechaHora" />
+        </div>
+        <div class="field field--wide">
+            <label>Motivo</label>
+            <input type="text" @bind="_nuevaCita.Motivo" placeholder="Ej. Vacunación anual" />
+        </div>
+        <button type="submit" class="btn-primary">Agendar cita</button>
+    </EditForm>
+</section>
+
+<section class="panel">
+    <h2 class="panel-title">Todas las citas</h2>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Fecha</th>
+                <th>Mascota</th>
+                <th>Veterinario</th>
+                <th>Motivo</th>
+                <th>Estado</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var cita in Datos.ObtenerCitas())
+            {
+                var mascota = Datos.ObtenerMascotaPorId(cita.MascotaId);
+                var vet = Datos.ObtenerVeterinarioPorId(cita.VeterinarioId);
+                <tr>
+                    <td class="mono">@cita.FechaHora.ToString("dd/MM/yyyy hh:mm tt")</td>
+                    <td>@mascota?.Nombre</td>
+                    <td>@vet?.NombreCompleto</td>
+                    <td>@cita.Motivo</td>
+                    <td><span class="status-pill status-pill--@cita.Estado.ToString().ToLower()">@cita.Estado</span></td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>
+
+@code {
+    private Cita _nuevaCita = new();
+    private DateTime _fechaHora = DateTime.Now;
+
+    private void Guardar()
+    {
+        _nuevaCita.FechaHora = _fechaHora;
+        if (string.IsNullOrWhiteSpace(_nuevaCita.Motivo)) return;
+        Datos.AgregarCita(_nuevaCita);
+        _nuevaCita = new();
+        _fechaHora = DateTime.Now;
+    }
+}

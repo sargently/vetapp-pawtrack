@@ -1,0 +1,76 @@
+@page "/mascotas"
+@inject IClinicaDataService Datos
+
+<PageTitle>PawTrack · Mascotas</PageTitle>
+
+<header class="page-header">
+    <p class="eyebrow">Pacientes de la clínica</p>
+    <h1>Mascotas</h1>
+</header>
+
+<section class="panel">
+    <h2 class="panel-title">Registrar mascota</h2>
+    <EditForm Model="_nuevaMascota" OnValidSubmit="Guardar" class="form-grid">
+        <div class="field">
+            <label>Nombre</label>
+            <input type="text" @bind="_nuevaMascota.Nombre" placeholder="Ej. Toby" />
+        </div>
+        <div class="field">
+            <label>Especie</label>
+            <input type="text" @bind="_nuevaMascota.Especie" placeholder="Perro, Gato..." />
+        </div>
+        <div class="field">
+            <label>Raza</label>
+            <input type="text" @bind="_nuevaMascota.Raza" placeholder="Opcional" />
+        </div>
+        <div class="field">
+            <label>Dueño</label>
+            <select @bind="_nuevaMascota.DuenoId">
+                @foreach (var d in Datos.ObtenerDuenos())
+                {
+                    <option value="@d.Id">@d.NombreCompleto</option>
+                }
+            </select>
+        </div>
+        <button type="submit" class="btn-primary">Guardar</button>
+    </EditForm>
+</section>
+
+<section class="panel">
+    <h2 class="panel-title">Todas las mascotas</h2>
+    <table class="data-table">
+        <thead>
+            <tr>
+                <th>Nombre</th>
+                <th>Especie</th>
+                <th>Raza</th>
+                <th>Edad</th>
+                <th>Dueño</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var m in Datos.ObtenerMascotas())
+            {
+                var dueno = Datos.ObtenerDuenoPorId(m.DuenoId);
+                <tr>
+                    <td>@m.Nombre</td>
+                    <td>@m.Especie</td>
+                    <td>@(string.IsNullOrEmpty(m.Raza) ? "—" : m.Raza)</td>
+                    <td class="mono">@(m.FechaNacimiento is null ? "—" : $"{m.CalcularEdad()} años")</td>
+                    <td>@dueno?.NombreCompleto</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</section>
+
+@code {
+    private Mascota _nuevaMascota = new();
+
+    private void Guardar()
+    {
+        if (string.IsNullOrWhiteSpace(_nuevaMascota.Nombre)) return;
+        Datos.AgregarMascota(_nuevaMascota);
+        _nuevaMascota = new();
+    }
+}
