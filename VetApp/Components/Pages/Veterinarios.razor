@@ -9,6 +9,37 @@
 </header>
 
 <section class="panel">
+    <h2 class="panel-title">Registrar veterinario</h2>
+    <EditForm Model="_nuevoVet" OnValidSubmit="Guardar" class="form-grid">
+        <div class="field">
+            <label>Nombre</label>
+            <input type="text" @bind="_nuevoVet.Nombre" />
+        </div>
+        <div class="field">
+            <label>Apellido</label>
+            <input type="text" @bind="_nuevoVet.Apellido" />
+        </div>
+        <div class="field">
+            <label>Teléfono</label>
+            <input type="text" @bind="_nuevoVet.Telefono" />
+        </div>
+        <div class="field">
+            <label>Especialidad</label>
+            <input type="text" @bind="_nuevoVet.Especialidad" placeholder="Ej. Medicina General" />
+        </div>
+        <div class="field">
+            <label>Número de licencia</label>
+            <input type="text" @bind="_nuevoVet.NumeroLicencia" placeholder="Opcional" />
+        </div>
+        <div class="field">
+            <label>Email</label>
+            <input type="email" @bind="_nuevoVet.Email" placeholder="Opcional" />
+        </div>
+        <button type="submit" class="btn-primary">Guardar</button>
+    </EditForm>
+</section>
+
+<section class="panel">
     <div class="vet-grid">
         @foreach (var v in Datos.ObtenerVeterinarios())
         {
@@ -21,3 +52,14 @@
         }
     </div>
 </section>
+
+@code {
+    private Veterinario _nuevoVet = new();
+
+    private void Guardar()
+    {
+        if (string.IsNullOrWhiteSpace(_nuevoVet.Nombre)) return;
+        Datos.AgregarVeterinario(_nuevoVet);
+        _nuevoVet = new();
+    }
+}

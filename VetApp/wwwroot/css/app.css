@@ -390,3 +390,17 @@ h1 {
   .stats-row, .form-grid { grid-template-columns: 1fr; }
   .timeline::before { left: 68px; }
 }
+
+/* ---------- Selector de estado de cita ---------- */
+.select-estado {
+  border: 2px solid var(--color-border);
+  border-radius: 999px;
+  padding: 4px 10px;
+  font-family: var(--font-display);
+  font-weight: 700;
+  font-size: 11px;
+  background: #E9F7EF;
+  color: #2F8F5D;
+  cursor: pointer;
+  appearance: none;
+}

@@ -56,6 +56,18 @@ public class InMemoryClinicaDataService : IClinicaDataService
         _duenos.Add(dueno);
     }
 
+    public void AgregarVeterinario(Veterinario veterinario)
+    {
+        veterinario.Id = _nextVetId++;
+        _veterinarios.Add(veterinario);
+    }
+
+    public void ActualizarEstadoCita(int citaId, EstadoCita nuevoEstado)
+    {
+        var cita = _citas.FirstOrDefault(c => c.Id == citaId);
+        if (cita is not null) cita.Estado = nuevoEstado;
+    }
+
     private void SembrarDatos()
     {
         var d1 = new Dueno("Gabriela", "Ramírez", "809-555-0110", "gabriela@correo.com", "Av. Independencia 45");

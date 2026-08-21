@@ -28,5 +28,15 @@ public static class CitaEndpoints
             await db.SaveChangesAsync();
             return Results.Created($"/api/citas/{cita.Id}", cita);
         });
+
+        grupo.MapPatch("/{id:int}/estado", async (int id, string nuevoEstado, VetAppDbContext db) =>
+        {
+            var cita = await db.Citas.FindAsync(id);
+            if (cita is null) return Results.NotFound();
+            if (!Enum.TryParse<EstadoCita>(nuevoEstado, out var estado)) return Results.BadRequest();
+            cita.Estado = estado;
+            await db.SaveChangesAsync();
+            return Results.Ok(cita);
+        });
     }
 }

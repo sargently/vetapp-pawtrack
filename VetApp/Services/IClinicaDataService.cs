@@ -21,4 +21,6 @@ public interface IClinicaDataService
     void AgregarCita(Cita cita);
     void AgregarMascota(Mascota mascota);
     void AgregarDueno(Dueno dueno);
+    void AgregarVeterinario(Veterinario veterinario);
+    void ActualizarEstadoCita(int citaId, EstadoCita nuevoEstado);
 }

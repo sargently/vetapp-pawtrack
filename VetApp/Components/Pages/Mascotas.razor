@@ -24,6 +24,10 @@
             <input type="text" @bind="_nuevaMascota.Raza" placeholder="Opcional" />
         </div>
         <div class="field">
+            <label>Fecha de nacimiento</label>
+            <input type="date" @bind="_fechaNacimiento" />
+        </div>
+        <div class="field">
             <label>Dueño</label>
             <select @bind="_nuevaMascota.DuenoId">
                 @foreach (var d in Datos.ObtenerDuenos())
@@ -66,11 +70,14 @@
 
 @code {
     private Mascota _nuevaMascota = new();
+    private DateTime? _fechaNacimiento = null;
 
     private void Guardar()
     {
         if (string.IsNullOrWhiteSpace(_nuevaMascota.Nombre)) return;
+        _nuevaMascota.FechaNacimiento = _fechaNacimiento;
         Datos.AgregarMascota(_nuevaMascota);
         _nuevaMascota = new();
+        _fechaNacimiento = null;
     }
 }

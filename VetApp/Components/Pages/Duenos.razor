@@ -24,6 +24,10 @@
             <input type="text" @bind="_nuevoDueno.Telefono" />
         </div>
         <div class="field">
+            <label>Email</label>
+            <input type="email" @bind="_nuevoDueno.Email" placeholder="Opcional" />
+        </div>
+        <div class="field">
             <label>Dirección</label>
             <input type="text" @bind="_nuevoDueno.Direccion" />
         </div>
@@ -38,6 +42,7 @@
             <tr>
                 <th>Nombre</th>
                 <th>Teléfono</th>
+                <th>Email</th>
                 <th>Dirección</th>
                 <th>Mascotas</th>
             </tr>
@@ -49,6 +54,7 @@
                 <tr>
                     <td>@d.NombreCompleto</td>
                     <td class="mono">@d.Telefono</td>
+                    <td>@(string.IsNullOrEmpty(d.Email) ? "—" : d.Email)</td>
                     <td>@(string.IsNullOrEmpty(d.Direccion) ? "—" : d.Direccion)</td>
                     <td>@cantidadMascotas</td>
                 </tr>

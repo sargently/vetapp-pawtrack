@@ -58,4 +58,10 @@ public class ApiClinicaDataService : IClinicaDataService
 
     public void AgregarDueno(Dueno dueno) =>
         _http.PostAsJsonAsync("api/duenos", dueno).GetAwaiter().GetResult();
+
+    public void AgregarVeterinario(Veterinario veterinario) =>
+        _http.PostAsJsonAsync("api/veterinarios", veterinario).GetAwaiter().GetResult();
+
+    public void ActualizarEstadoCita(int citaId, EstadoCita nuevoEstado) =>
+        _http.PatchAsJsonAsync($"api/citas/{citaId}/estado", nuevoEstado.ToString()).GetAwaiter().GetResult();
 }

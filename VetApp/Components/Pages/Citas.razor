@@ -63,7 +63,16 @@
                     <td>@mascota?.Nombre</td>
                     <td>@vet?.NombreCompleto</td>
                     <td>@cita.Motivo</td>
-                    <td><span class="status-pill status-pill--@cita.Estado.ToString().ToLower()">@cita.Estado</span></td>
+                    <td>
+                        <select class="select-estado"
+                                value="@cita.Estado"
+                                @onchange="e => CambiarEstado(cita, e.Value?.ToString())">
+                            @foreach (var estado in Enum.GetValues<EstadoCita>())
+                            {
+                                <option value="@estado" selected="@(cita.Estado == estado)">@estado</option>
+                            }
+                        </select>
+                    </td>
                 </tr>
             }
         </tbody>
@@ -81,5 +90,13 @@
         Datos.AgregarCita(_nuevaCita);
         _nuevaCita = new();
         _fechaHora = DateTime.Now;
+    }
+
+    private void CambiarEstado(Cita cita, string? nuevoEstado)
+    {
+        if (Enum.TryParse<EstadoCita>(nuevoEstado, out var estado))
+        {
+            Datos.ActualizarEstadoCita(cita.Id, estado);
+        }
     }
 }
